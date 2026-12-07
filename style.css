@@ -19,8 +19,8 @@
   --accent: #000000;
 
   /* Tesla red */
-  --tesla-red: #E82127;
-  --tesla-red-dark: #C21C22;
+  --tesla-red: #e82127;
+  --tesla-red-dark: #c21c22;
   --tesla-red-soft: rgba(232, 33, 39, 0.1);
 
   /* Shadows */
@@ -37,8 +37,9 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-               Roboto, Helvetica, Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -227,7 +228,9 @@ section p:last-child {
   height: 400px;
   object-fit: cover;
   border-radius: 12px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .carousel-item img:hover {
@@ -356,7 +359,7 @@ section p:last-child {
   color: var(--text);
   font-size: 0.95rem;
   line-height: 1.5;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   position: relative;
 
   display: flex;
@@ -412,7 +415,7 @@ section p:last-child {
   background: var(--tesla-red-soft);
   border-radius: 14px;
   padding: 1.25rem 1.75rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 .testimonials-list p {
@@ -458,7 +461,9 @@ section p:last-child {
   font-size: 0.95rem;
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
   white-space: nowrap;
 }
 
@@ -514,7 +519,9 @@ section p:last-child {
   object-fit: contain;
   opacity: 0.7;
   filter: grayscale(100%);
-  transition: opacity 0.2s ease, filter 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease;
 }
 
 .partner-track img:hover {
@@ -567,7 +574,9 @@ section p:last-child {
 /* =========================
    GALLERY MODAL (GRID + VIEWER)
 ========================= */
-.gallery-modal[hidden] { display: none; }
+.gallery-modal[hidden] {
+  display: none;
+}
 
 .gallery-modal {
   position: fixed;
@@ -578,7 +587,7 @@ section p:last-child {
 .gm-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.88);
+  background: rgba(0, 0, 0, 0.88);
 }
 
 .gm-panel {
@@ -600,7 +609,7 @@ section p:last-child {
 }
 
 .gm-title {
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.95rem;
   letter-spacing: 0.2px;
   margin-right: auto;
@@ -613,7 +622,7 @@ section p:last-child {
   height: 44px;
   border-radius: 999px;
   border: 0;
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   cursor: pointer;
   font-size: 24px;
@@ -651,7 +660,9 @@ section p:last-child {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .gm-thumb:hover img { transform: translateY(-1px); }
+  .gm-thumb:hover img {
+    transform: translateY(-1px);
+  }
 }
 
 /* VIEWER */
@@ -679,17 +690,21 @@ section p:last-child {
   height: 44px;
   border-radius: 999px;
   border: 0;
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   color: #fff;
   cursor: pointer;
   font-size: 30px;
 }
 
-.gm-prev { left: 0.25rem; }
-.gm-next { right: 0.25rem; }
+.gm-prev {
+  left: 0.25rem;
+}
+.gm-next {
+  right: 0.25rem;
+}
 
 .gm-caption {
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.75);
   font-size: 0.9rem;
   text-align: center;
   padding: 0 0.5rem;
@@ -697,10 +712,14 @@ section p:last-child {
 
 /* Responsive grid */
 @media (max-width: 900px) {
-  .gm-grid { grid-template-columns: repeat(3, 1fr); }
+  .gm-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 @media (max-width: 600px) {
-  .gm-grid { grid-template-columns: repeat(2, 1fr); }
+  .gm-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* =========================
@@ -721,7 +740,7 @@ section p:last-child {
     width: 100%;
     background: var(--bg);
     padding: 1rem 2rem;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 
   .nav.visible {
@@ -822,7 +841,7 @@ section p:last-child {
     width: 100%;
     max-width: 100%;
     margin-left: 0;
-    margin-top: 2rem; 
+    margin-top: 2rem;
   }
 
   /* Auto-scrolling mini carousel */
@@ -836,10 +855,19 @@ section p:last-child {
   }
 }
 
+/* Gallery page*/
+.gallery-page {
+  padding: 120px 24px 48px;
+}
+
 /* Smooth endless loop (track is duplicated in HTML) */
 @keyframes partner-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Respect reduced-motion */
@@ -851,7 +879,7 @@ section p:last-child {
 
 /* DESKTOP: show only first set of 8 partner logos */
 @media (min-width: 769px) {
-  .partner-track img:nth-child(n+9) {
+  .partner-track img:nth-child(n + 9) {
     display: none;
   }
 }
