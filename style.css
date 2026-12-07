@@ -860,6 +860,19 @@ section p:last-child {
   padding: 120px 24px 48px;
 }
 
+.car-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+#car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
 /* Smooth endless loop (track is duplicated in HTML) */
 @keyframes partner-scroll {
   from {
