@@ -5,3 +5,21 @@ const car = cars.find((car) => car.id === carId);
 
 const carTitle = document.getElementById("car-name");
 carTitle.textContent = car.name;
+
+const modsGrid = document.getElementById("mods-grid");
+const mods = car.mods;
+
+mods.forEach((mod) => {
+  const card = document.createElement("figure");
+  card.classList.add("mod-card");
+
+  const image = document.createElement("img");
+  image.src = mod.image;
+  image.alt = mod.name;
+  const caption = document.createElement("figcaption");
+  caption.textContent = mod.name;
+
+  modsGrid.appendChild(card);
+  card.appendChild(image);
+  card.appendChild(caption);
+});
