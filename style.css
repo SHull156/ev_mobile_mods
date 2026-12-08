@@ -868,7 +868,8 @@ section p:last-child {
   margin-bottom: 1.5rem;
 }
 
-#car-grid {
+#car-grid,
+#mods-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
@@ -888,16 +889,35 @@ section p:last-child {
   box-shadow: 0 6px 12px var(--tesla-red-shadow);
 }
 
-.car-card img {
+.car-card img,
+.mod-card img {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
-.car-card p {
+.car-card p,
+.mod-card figcaption {
   padding: 1rem;
   font-weight: 600;
+}
+
+.mod-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--tesla-red);
 }
 
 /* Smooth endless loop (track is duplicated in HTML) */
