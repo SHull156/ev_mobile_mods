@@ -11,6 +11,7 @@ if (!car) {
   carTitle.textContent = "Car not found";
 } else {
   carTitle.textContent = car.name;
+  document.title = `${car.name} | EV Mobile Mods`;
   const mods = car.mods;
 
   mods.forEach((mod) => {
