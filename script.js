@@ -1,19 +1,3 @@
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* ======================
-   MOBILE NAV
-====================== */
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", (e) => {
-    e.preventDefault();
-    nav.classList.toggle("visible");
-    menuToggle.classList.toggle("open");
-  });
-}
-
 /* ======================
    CAROUSEL
    Desktop: buttons + transform
@@ -99,29 +83,41 @@ if (carouselContainer && dotsWrap && carouselItems.length) {
     b.type = "button";
     b.setAttribute("aria-label", `Go to image ${i + 1}`);
     b.addEventListener("click", () => {
-      carouselItems[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      carouselItems[i].scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
     });
     dotsWrap.appendChild(b);
     return b;
   });
 
   const setActive = () => {
-    const center = carouselContainer.scrollLeft + carouselContainer.clientWidth / 2;
+    const center =
+      carouselContainer.scrollLeft + carouselContainer.clientWidth / 2;
     let bestIdx = 0;
     let bestDist = Infinity;
 
     carouselItems.forEach((item, i) => {
       const itemCenter = item.offsetLeft + item.clientWidth / 2;
       const dist = Math.abs(center - itemCenter);
-      if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
     });
 
     dots.forEach((d, i) =>
-      d.setAttribute("aria-current", i === bestIdx ? "true" : "false")
+      d.setAttribute("aria-current", i === bestIdx ? "true" : "false"),
     );
   };
 
-  carouselContainer.addEventListener("scroll", () => requestAnimationFrame(setActive), { passive: true });
+  carouselContainer.addEventListener(
+    "scroll",
+    () => requestAnimationFrame(setActive),
+    { passive: true },
+  );
   window.addEventListener("resize", setActive);
   setActive();
 }
@@ -129,7 +125,9 @@ if (carouselContainer && dotsWrap && carouselItems.length) {
 /* ======================
    CAROUSEL -> GRID MODAL -> VIEWER
 ====================== */
-const carouselImgs = Array.from(document.querySelectorAll(".carousel-item img"));
+const carouselImgs = Array.from(
+  document.querySelectorAll(".carousel-item img"),
+);
 
 const modal = document.querySelector(".gallery-modal");
 const backdrop = document.querySelector(".gm-backdrop");
@@ -143,10 +141,20 @@ const btnBack = document.querySelector(".gm-back");
 const btnPrev = document.querySelector(".gm-prev");
 const btnNext = document.querySelector(".gm-next");
 
-if (carouselImgs.length && modal && grid && viewer && bigImg && btnClose && btnBack && btnPrev && btnNext) {
-  const images = carouselImgs.map(img => ({
+if (
+  carouselImgs.length &&
+  modal &&
+  grid &&
+  viewer &&
+  bigImg &&
+  btnClose &&
+  btnBack &&
+  btnPrev &&
+  btnNext
+) {
+  const images = carouselImgs.map((img) => ({
     src: img.getAttribute("src"),
-    alt: img.getAttribute("alt") || ""
+    alt: img.getAttribute("alt") || "",
   }));
 
   // Build grid thumbs
@@ -204,7 +212,7 @@ if (carouselImgs.length && modal && grid && viewer && bigImg && btnClose && btnB
   const next = () => openViewer((index + 1) % images.length);
 
   // Clicking any carousel image opens the modal
-  carouselImgs.forEach(img => {
+  carouselImgs.forEach((img) => {
     img.style.cursor = "zoom-in";
     img.addEventListener("click", openModal);
   });
@@ -226,22 +234,30 @@ if (carouselImgs.length && modal && grid && viewer && bigImg && btnClose && btnB
 
   // Swipe (viewer mode)
   let startX = 0;
-  viewer.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX;
-  }, { passive: true });
+  viewer.addEventListener(
+    "touchstart",
+    (e) => {
+      startX = e.touches[0].clientX;
+    },
+    { passive: true },
+  );
 
-  viewer.addEventListener("touchend", (e) => {
-    if (viewer.hidden) return;
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) < 40) return;
-    dx > 0 ? prev() : next();
-  }, { passive: true });
+  viewer.addEventListener(
+    "touchend",
+    (e) => {
+      if (viewer.hidden) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) < 40) return;
+      dx > 0 ? prev() : next();
+    },
+    { passive: true },
+  );
 } else {
   // Helpful debug if something is missing
   console.warn("[GalleryModal] Not initialised", {
     imgs: carouselImgs.length,
     modal: !!modal,
     grid: !!grid,
-    viewer: !!viewer
+    viewer: !!viewer,
   });
 }
